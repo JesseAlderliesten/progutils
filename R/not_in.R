@@ -94,8 +94,8 @@ not_in <- function(x,
                    warn_case = TRUE) {
   # list input to 'x' or 'table' is not allowed
   # because it leads to 'x' being returned.
-  stopifnot(is.null(dim(x)), is.atomic(x),
-            is.null(dim(table)), is.atomic(table),
+  stopifnot(is.null(dim(x)), !is.list(x),
+            is.null(dim(table)), !is.list(table),
             "Use progutils::are_equal() to match input of type 'double'" =
               !is.double(x) && !is.double(table),
             checkinput::is_logical(value),

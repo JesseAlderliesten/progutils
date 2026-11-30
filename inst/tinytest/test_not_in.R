@@ -256,15 +256,15 @@ expect_silent(expect_identical(
 ##### Erroneous input #####
 expect_error(
   not_in(x = list("a"), table = "b", value = TRUE),
-  pattern = "is.atomic(x) is not TRUE", fixed = TRUE)
+  pattern = "!is.list(x) is not TRUE", fixed = TRUE)
 
 expect_error(
   not_in(x = "a", table = list("b")),
-  pattern = "is.atomic(table) is not TRUE", fixed = TRUE)
+  pattern = "!is.list(table) is not TRUE", fixed = TRUE)
 
 expect_error(
   not_in(x = list("a"), table = list("b"), value = FALSE),
-  pattern = "is.atomic(x) is not TRUE", fixed = TRUE)
+  pattern = "!is.list(x) is not TRUE", fixed = TRUE)
 
 expect_error(
   not_in(x = "a", table = "b", value = NA),
