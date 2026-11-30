@@ -126,8 +126,8 @@ my_tempdir <- create_tempdir(prefix = "examplecreatedir")
 res_dir_one <- create_dir(dir = fs::path(my_tempdir, "dir_one"),
                           add_date = FALSE)
 fs::dir_exists(res_dir_one) # TRUE
-#> /tmp/RtmpXjoaTE/examplecreatedir1913710fa361/dir_one 
-#>                                                 TRUE 
+#> /tmp/RtmpJSpfVi/examplecreatedir18d94228d94/dir_one 
+#>                                                TRUE 
 
 # An attempt to create a directory that already exists does
 # not change any directory and the same directory is returned.
@@ -150,8 +150,8 @@ identical(res_dir_one, res_dir_ONE)
 res_dir_date <- create_dir(
   dir = fs::path(my_tempdir, "dir_date"), add_date = TRUE)
 fs::dir_exists(res_dir_date) # TRUE
-#> /tmp/RtmpXjoaTE/examplecreatedir1913710fa361/dir_date/2026_11_24 
-#>                                                             TRUE 
+#> /tmp/RtmpJSpfVi/examplecreatedir18d94228d94/dir_date/2026_11_30 
+#>                                                            TRUE 
 
 # Cleaning up
 unlink(my_tempdir, recursive = TRUE)

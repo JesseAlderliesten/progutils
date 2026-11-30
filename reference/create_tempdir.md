@@ -171,14 +171,14 @@ Other functions to handle paths and directories:
 
 ``` r
 tempdir(check = TRUE)
-#> [1] "/tmp/RtmpXjoaTE"
+#> [1] "/tmp/RtmpJSpfVi"
 # Create a directory inside the directory returned by 'tempdir()'
 (tempdir_ex1 <- create_tempdir(prefix = "subtempdir"))
-#> [1] "/tmp/RtmpXjoaTE/subtempdir1913128e1356"
+#> [1] "/tmp/RtmpJSpfVi/subtempdir18d953d1f370"
 
 # Using the same 'prefix' again creates another directory
 (tempdir_ex2 <- create_tempdir(prefix = "subtempdir"))
-#> [1] "/tmp/RtmpXjoaTE/subtempdir191350a9f0eb"
+#> [1] "/tmp/RtmpJSpfVi/subtempdir18d940af49dd"
 
 # It is not possible to create recursive subdirectories
 try(no_subtempdir <- create_tempdir(

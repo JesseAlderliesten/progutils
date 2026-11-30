@@ -1,5 +1,15 @@
 # Changelog
 
+## progutils 1.4.0
+
+#### Breaking changes
+
+- [`not_in()`](https://jessealderliesten.github.io/progutils/reference/not_in.md)
+  allows `NULL` as input to `x` and `table`.
+- Dependency **checkinput**: increase minimum version from 1.9.0 to
+  1.9.1 to get rid of calls to
+  [`is.atomic()`](https://rdrr.io/r/base/is.recursive.html).
+
 ## progutils 1.3.0
 
 #### Breaking changes
