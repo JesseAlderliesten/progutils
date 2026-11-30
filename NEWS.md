@@ -1,3 +1,11 @@
+# progutils 1.4.0
+
+### Breaking changes
+- `not_in()` allows `NULL` as input to `x` and `table`.
+- Dependency **checkinput**: increase minimum version from 1.9.0 to 1.9.1 to get
+  rid of calls to `is.atomic()`.
+
+
 # progutils 1.3.0
 
 ### Breaking changes

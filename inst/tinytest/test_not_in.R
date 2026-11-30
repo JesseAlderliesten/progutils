@@ -156,6 +156,14 @@ for(value in c(TRUE, FALSE)) {
 
 # zero-length value in x, 'value' is FALSE
 expect_identical(
+  not_in(x = NULL, table = c("a", "b"), value = FALSE),
+  logical(0))
+
+expect_identical(
+  not_in(x = NULL, table = NULL, value = FALSE),
+  logical(0))
+
+expect_identical(
   not_in(x = character(0), table = c("a", "b"), value = FALSE),
   logical(0))
 
@@ -180,6 +188,14 @@ expect_identical(
   logical(0))
 
 # 3g_p2 (zero-length value in x, 'value' is TRUE)
+expect_identical(
+  not_in(x = NULL, table = c("a", "b"), value = TRUE),
+  NULL)
+
+expect_identical(
+  not_in(x = NULL, table = NULL, value = TRUE),
+  NULL)
+
 expect_identical(
   not_in(x = character(0), table = c("a", "b"), value = TRUE),
   character(0))
@@ -206,12 +222,20 @@ expect_identical(
 
 # zero-length value in table
 expect_identical(
+  not_in(x = c("a", "b"), table = NULL, value = FALSE),
+  c(TRUE, TRUE))
+
+expect_identical(
   not_in(x = c("a", "b"), table = character(0), value = FALSE),
   c(TRUE, TRUE))
 
 expect_identical(
   not_in(x = c("a", "b"), table = logical(0), value = FALSE),
   c(TRUE, TRUE))
+
+expect_identical(
+  not_in(x = c("a", "b"), table = NULL, value = TRUE),
+  c("a", "b"))
 
 expect_identical(
   not_in(x = c("a", "b"), table = character(0), value = TRUE),
@@ -256,15 +280,15 @@ expect_silent(expect_identical(
 ##### Erroneous input #####
 expect_error(
   not_in(x = list("a"), table = "b", value = TRUE),
-  pattern = "is.atomic(x) is not TRUE", fixed = TRUE)
+  pattern = "!is.list(x) is not TRUE", fixed = TRUE)
 
 expect_error(
   not_in(x = "a", table = list("b")),
-  pattern = "is.atomic(table) is not TRUE", fixed = TRUE)
+  pattern = "!is.list(table) is not TRUE", fixed = TRUE)
 
 expect_error(
   not_in(x = list("a"), table = list("b"), value = FALSE),
-  pattern = "is.atomic(x) is not TRUE", fixed = TRUE)
+  pattern = "!is.list(x) is not TRUE", fixed = TRUE)
 
 expect_error(
   not_in(x = "a", table = "b", value = NA),
