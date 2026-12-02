@@ -21,6 +21,12 @@ expect_identical(wrap_text(x_text, width = 20, ignore_newlines = TRUE),
 expect_identical(wrap_text(x_text, width = 20, ignore_newlines = FALSE),
                  "A piece\nof text that you\nwant to wrap over\nmultiple lines")
 
+expect_identical(wrap_text(NULL), "NULL")
+expect_identical(wrap_text(NA_character_), "NA_character_")
+expect_identical(wrap_text(NA_real_), "NA_double_")
+expect_identical(wrap_text(numeric(0)), "double(0)")
+expect_identical(wrap_text(""), "\"\"")
+
 
 #### Test other sections ####
 ##### Value #####
@@ -49,10 +55,10 @@ expect_silent(
     wrap_text(x = paste0(x_text, x_text_nospace), width = 15, warn_length = FALSE),
     paste0("A piece of text\nthat you want\nto wrap over\nmultiple\nlines",
            x_text_nospace))
-  )
+)
 
 #### Tests ####
-expect_silent(expect_identical(wrap_text(x = "", width = 1L), ""))
+expect_silent(expect_identical(wrap_text(x = "", width = 1L), "\"\""))
 
 for(width in (nchar_x - 10L):(nchar_x + 3L)) {
   expect_silent(expect_true(max(lapply(
@@ -232,22 +238,29 @@ expect_warning(expect_identical(
   pattern = paste0("Width of 3 text fragments (15, 13, 11 characters) exceeds",
                    " 'width' (10 characters)"), strict = TRUE, fixed = TRUE)
 
-##### zero-length x #####
-expect_error(
-  wrap_text(NULL),
-  pattern = "all_characters(x, allow_empty = TRUE, allow_zerolength = TRUE)",
-  fixed = TRUE)
+##### NAs #####
+expect_identical(
+  wrap_text(list(NA_character_, NA, NA_integer_, NA_real_, NA_complex_), width = 25),
+  "NA_character_; NA;\nNA_integer_; NA_double_;\nNA_complex_"
+)
 
-expect_warning(
-  expect_identical(wrap_text(character(0)), character(0)),
-  pattern = "'x' is 'character(0)'", strict = TRUE, fixed = TRUE)
+##### zero-length x #####
+expect_identical(wrap_text(NULL), "NULL")
+expect_identical(wrap_text(character(0)), "character(0)")
+expect_identical(wrap_text(integer(0)), "integer(0)")
+expect_identical(wrap_text(numeric(0)), "double(0)")
 
 ##### x of length > 1 #####
 expect_identical(
   wrap_text(x = letters[1:3], width = Inf), "a b c")
 
 expect_identical(
-  wrap_text(x = c(x, x_single), width = 11L),
+  wrap_text(x = 1:3, width = Inf), "1 2 3")
+expect_identical(
+  wrap_text(x = 1:3, width = 3L), "1 2\n3")
+
+expect_identical(
+  wrap_text(x = c(x, x_single), width = 11L, ignore_newlines = TRUE),
   paste0(x_multiple, " 123\n567 911 141\n719 123 262\n931"))
 
 expect_identical(

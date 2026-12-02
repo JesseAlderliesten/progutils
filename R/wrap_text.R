@@ -2,7 +2,7 @@
 #'
 #' Wrap text at blank characters to achieve a maximum line width.
 #'
-#' @param x [character vector][checkinput::all_characters()] to be wrapped.
+#' @param x object to be wrapped, see 'Details'.
 #' @param width [natural number][checkinput::is_natural()] giving the maximum
 #' number of characters at a line after wrapping. Can be `Inf` to not wrap text.
 #' @param ignore_newlines `TRUE` or `FALSE`: should newlines in `x` be replaced
@@ -10,7 +10,8 @@
 #' @param warn_length `TRUE` or `FALSE`: warn if a fragment exceeds `width`?
 #'
 #' @details
-#' `character(0)` input to `x` is returned unchanged, with a [warning].
+#' [Non-character][checkinput::all_characters()] `x` is coerced to character
+#' through [vect_to_char()].
 #'
 #' `x` of length larger than one is pasted into a single string, separating the
 #' parts by blank characters.
@@ -62,21 +63,29 @@
 #' cat(wrap_text(example_text,
 #'               width = 20, ignore_newlines = FALSE))
 #'
+#' # Handling of special values
+#' wrap_text(NULL) # "NULL"
+#' wrap_text(NA_character_) # "NA_character_"
+#' wrap_text(NA_real_) # "NA_double_"
+#' wrap_text(numeric(0)) # "double(0)"
+#' wrap_text("") # "\"\"" (becomes "" in message() etc.)
+#'
 #' @export
 wrap_text <- function(x,
                       width = 80L,
                       ignore_newlines = TRUE,
                       warn_length = FALSE) {
   stopifnot(
-    checkinput::all_characters(x, allow_empty = TRUE, allow_zerolength = TRUE),
     checkinput::is_logical(ignore_newlines),
     checkinput::is_logical(warn_length))
   if(!(is.infinite(width) && sign(width) > 0)) {
     width <- checkinput::make_natural(width)
   }
-  if(checkinput::is_zerolength(x)) {
-    warning("'x' is 'character(0)'")
-    return(x)
+
+  # Cannot do 'vect_to_char(x = x, collapse = " ")' because then newlines
+  # are not inserted correctly in z if x <- c(y, z) was used.
+  if(!checkinput::all_characters(x)) {
+    x <- vect_to_char(x = x, collapse = NULL)
   }
   if(length(x) > 1L) {
     x <- paste0(x, collapse = " ")

@@ -7,7 +7,7 @@
 wrap_text(x, width = 80L, ignore_newlines = TRUE, warn_length = FALSE)
 }
 \arguments{
-\item{x}{\link[checkinput:all_characters]{character vector} to be wrapped.}
+\item{x}{object to be wrapped, see 'Details'.}
 
 \item{width}{\link[checkinput:is_natural]{natural number} giving the maximum
 number of characters at a line after wrapping. Can be \code{Inf} to not wrap text.}
@@ -28,7 +28,8 @@ than \code{width} occurs without a blank character to wrap at.
 Wrap text at blank characters to achieve a maximum line width.
 }
 \details{
-\code{character(0)} input to \code{x} is returned unchanged, with a \link{warning}.
+\link[checkinput:all_characters]{Non-character} \code{x} is coerced to character
+through \code{\link[=vect_to_char]{vect_to_char()}}.
 
 \code{x} of length larger than one is pasted into a single string, separating the
 parts by blank characters.
@@ -71,6 +72,13 @@ cat(wrap_text(example_text,
               width = 20, ignore_newlines = TRUE))
 cat(wrap_text(example_text,
               width = 20, ignore_newlines = FALSE))
+
+# Handling of special values
+wrap_text(NULL) # "NULL"
+wrap_text(NA_character_) # "NA_character_"
+wrap_text(NA_real_) # "NA_double_"
+wrap_text(numeric(0)) # "double(0)"
+wrap_text("") # "\"\"" (becomes "" in message() etc.)
 
 }
 \seealso{
