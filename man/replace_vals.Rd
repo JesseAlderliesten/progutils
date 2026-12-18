@@ -32,9 +32,10 @@ for \code{old}? See 'Details'.}
 \item{allow_multiple}{\code{TRUE} or \code{FALSE}: allow multiple values of \code{old} to
 match \code{x}? See 'Details'.}
 
-\item{warn_absent}{\code{TRUE} or \code{FALSE}: warn if neither \code{old} nor \code{new} is
-found in \code{x}? It is silently assumed replacement is \strong{not} necessary anymore
-if \code{new} is found in \code{x}.}
+\item{warn_absent}{\code{TRUE} or \code{FALSE}: warn if none of \code{old} nor \code{new} is
+found in \code{x}? No warning is issued if some but not all of \code{old} are found. It
+is silently assumed replacement is \strong{not} necessary anymore if \code{new} is
+found in \code{x}.}
 
 \item{signal_case_old, signal_case_new}{\code{"error"}, \code{"warning"}, \code{"message"},
 or \code{"quiet"}: character string indicating the type of \link[=signal_text]{signal}
@@ -126,7 +127,6 @@ Other functions to check equality:
 
 Other functions to modify character vectors:
 \code{\link[=as.numeric_safe]{as.numeric_safe()}},
-\code{\link{reexports}},
 \code{\link[=replace_nonalnum]{replace_nonalnum()}},
 \code{\link[=signal_text]{signal_text()}},
 \code{\link[=unpaste_unquote]{unpaste_unquote()}},
@@ -135,7 +135,6 @@ Other functions to modify character vectors:
 
 Other functions to modify factors:
 \code{\link[=as.numeric_safe]{as.numeric_safe()}},
-\code{\link{reexports}},
 \code{\link[=reorder_levels]{reorder_levels()}},
 \code{\link[=vect_to_char]{vect_to_char()}}
 }

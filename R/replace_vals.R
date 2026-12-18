@@ -11,9 +11,10 @@
 #' for `old`? See 'Details'.
 #' @param allow_multiple `TRUE` or `FALSE`: allow multiple values of `old` to
 #' match `x`? See 'Details'.
-#' @param warn_absent `TRUE` or `FALSE`: warn if neither `old` nor `new` is
-#' found in `x`? It is silently assumed replacement is **not** necessary anymore
-#' if `new` is found in `x`.
+#' @param warn_absent `TRUE` or `FALSE`: warn if none of `old` nor `new` is
+#' found in `x`? No warning is issued if some but not all of `old` are found. It
+#' is silently assumed replacement is **not** necessary anymore if `new` is
+#' found in `x`.
 #' @param signal_case_old,signal_case_new `"error"`, `"warning"`, `"message"`,
 #' or `"quiet"`: character string indicating the type of [signal][signal_text()]
 #' to give if values in `x` are a case-insensitive match but not a
