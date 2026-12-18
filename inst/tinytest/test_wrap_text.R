@@ -23,8 +23,8 @@ expect_identical(wrap_text(x_text, width = 20, ignore_newlines = FALSE),
 
 expect_identical(wrap_text(NULL), "NULL")
 expect_identical(wrap_text(NA_character_), "NA_character_")
-expect_identical(wrap_text(NA_real_), "NA_double_")
-expect_identical(wrap_text(numeric(0)), "double(0)")
+expect_identical(wrap_text(NA_real_), "NA_real_")
+expect_identical(wrap_text(numeric(0)), "numeric(0)")
 expect_identical(wrap_text(""), "\"\"")
 
 
@@ -241,14 +241,14 @@ expect_warning(expect_identical(
 ##### NAs #####
 expect_identical(
   wrap_text(list(NA_character_, NA, NA_integer_, NA_real_, NA_complex_), width = 25),
-  "NA_character_; NA;\nNA_integer_; NA_double_;\nNA_complex_"
+  "NA_character_; NA;\nNA_integer_; NA_real_;\nNA_complex_"
 )
 
 ##### zero-length x #####
 expect_identical(wrap_text(NULL), "NULL")
 expect_identical(wrap_text(character(0)), "character(0)")
 expect_identical(wrap_text(integer(0)), "integer(0)")
-expect_identical(wrap_text(numeric(0)), "double(0)")
+expect_identical(wrap_text(numeric(0)), "numeric(0)")
 
 ##### x of length > 1 #####
 expect_identical(
