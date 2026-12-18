@@ -122,7 +122,7 @@ for(dir in list(fs::path(my_tempdir, "temp", "."),
     expect_error(
       create_dir(dir = dir),
       pattern = "is_path(dir) is not TRUE", fixed = TRUE),
-    pattern = "Components of 'dir' should not end with ' ' or '.'",
+    pattern = "Path components in 'dir' should not end with ' ' or '.'",
     fixed = TRUE, strict = TRUE)
 }
 
@@ -173,7 +173,7 @@ for(dir in list(fs::path(my_tempdir, " "),
     expect_error(
       create_dir(dir = dir),
       pattern = "checkinput::is_path(dir) is not TRUE", fixed = TRUE),
-    pattern = "Components of 'dir' should not end with ' ' or '.'",
+    pattern = "Path components in 'dir' should not end with ' ' or '.'",
     fixed = TRUE, strict = TRUE)
 }
 

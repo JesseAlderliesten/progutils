@@ -101,7 +101,7 @@ expect_warning(
   expect_error(
     create_file_path(filename = "abc.", dir = my_tempdir, format_stamp = ""),
     pattern = "is_path(filename, require_sep = FALSE) is not TRUE", fixed = TRUE),
-  pattern = "Components of 'filename' should not end with ' ' or '.'",
+  pattern = "Path components in 'filename' should not end with ' ' or '.'",
   strict = TRUE, fixed = TRUE)
 
 filenm_in <- c("a/a.txt", "b\\b.txt")
