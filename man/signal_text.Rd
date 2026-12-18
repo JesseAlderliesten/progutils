@@ -111,7 +111,6 @@ grepl(pattern = "negative",
 \seealso{
 Other functions to modify character vectors:
 \code{\link[=as.numeric_safe]{as.numeric_safe()}},
-\code{\link{reexports}},
 \code{\link[=replace_nonalnum]{replace_nonalnum()}},
 \code{\link[=replace_vals]{replace_vals()}},
 \code{\link[=unpaste_unquote]{unpaste_unquote()}},

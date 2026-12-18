@@ -50,7 +50,6 @@ unpaste_unquote(x = x, collapse = character(0),
 
 Other functions to modify character vectors:
 \code{\link[=as.numeric_safe]{as.numeric_safe()}},
-\code{\link{reexports}},
 \code{\link[=replace_nonalnum]{replace_nonalnum()}},
 \code{\link[=replace_vals]{replace_vals()}},
 \code{\link[=signal_text]{signal_text()}},

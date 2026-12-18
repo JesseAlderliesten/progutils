@@ -91,12 +91,10 @@ str_as_num_base(x_fact) # wrong
 \code{\link[utils:type.convert]{utils::type.convert()}}
 
 Other functions to convert types:
-\code{\link{reexports}},
 \code{\link[=reorder_levels]{reorder_levels()}},
 \code{\link[=vect_to_char]{vect_to_char()}}
 
 Other functions to modify character vectors:
-\code{\link{reexports}},
 \code{\link[=replace_nonalnum]{replace_nonalnum()}},
 \code{\link[=replace_vals]{replace_vals()}},
 \code{\link[=signal_text]{signal_text()}},
@@ -105,7 +103,6 @@ Other functions to modify character vectors:
 \code{\link[=wrap_text]{wrap_text()}}
 
 Other functions to modify factors:
-\code{\link{reexports}},
 \code{\link[=reorder_levels]{reorder_levels()}},
 \code{\link[=replace_vals]{replace_vals()}},
 \code{\link[=vect_to_char]{vect_to_char()}}
