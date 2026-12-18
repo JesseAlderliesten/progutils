@@ -66,8 +66,8 @@
 #' # Handling of special values
 #' wrap_text(NULL) # "NULL"
 #' wrap_text(NA_character_) # "NA_character_"
-#' wrap_text(NA_real_) # "NA_double_"
-#' wrap_text(numeric(0)) # "double(0)"
+#' wrap_text(NA_real_) # "NA_real_"
+#' wrap_text(numeric(0)) # "numeric(0)"
 #' wrap_text("") # "\"\"" (becomes "" in message() etc.)
 #'
 #' @export

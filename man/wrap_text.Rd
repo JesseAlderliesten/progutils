@@ -76,8 +76,8 @@ cat(wrap_text(example_text,
 # Handling of special values
 wrap_text(NULL) # "NULL"
 wrap_text(NA_character_) # "NA_character_"
-wrap_text(NA_real_) # "NA_double_"
-wrap_text(numeric(0)) # "double(0)"
+wrap_text(NA_real_) # "NA_real_"
+wrap_text(numeric(0)) # "numeric(0)"
 wrap_text("") # "\"\"" (becomes "" in message() etc.)
 
 }
@@ -86,7 +86,6 @@ wrap_text("") # "\"\"" (becomes "" in message() etc.)
 
 Other functions to modify character vectors:
 \code{\link[=as.numeric_safe]{as.numeric_safe()}},
-\code{\link{reexports}},
 \code{\link[=replace_nonalnum]{replace_nonalnum()}},
 \code{\link[=replace_vals]{replace_vals()}},
 \code{\link[=signal_text]{signal_text()}},
