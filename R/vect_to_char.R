@@ -10,7 +10,7 @@
 #' number of [significant digits][signif()] to round numeric `x` to (see
 #' 'Details') or `Inf` to not round values.
 #' @param sep [character string][checkinput::is_character()] used to separate
-#' the [names] and the values. Ignored if `x` does not have names.
+#' the [names] and the values if `x` has names.
 #' @param collapse [character string][checkinput::is_character()] to collapse
 #' values into a single character string, or `NULL` to return each value as an
 #' element of a character vector.
@@ -19,19 +19,7 @@
 #' be used, see 'Details'.
 #'
 #' @details
-#' Some values are handled specially to better distinguish different values than
-#' [message()] etc. that use [paste0()]:
-#'
-#' - `NULL` is returned as `"NULL"`
-#' - non-`NULL` [zero-length objects][checkinput::is_zerolength()] are returned
-#'   as `"<type>(0)"` (e.g., `"logical(0)"`; for `numeric(0)` this is
-#'   `"double(0)"`)
-#' - `""` is returned as `""`
-#' - logical `NA` is returned as `"NA"`
-#' - non-logical `NA` is returned as `"NA_<type>_"` (e.g., `"NA_character_"`;
-#'   for `NA_real_` this is `"NA_double_"`;
-#'   for [factors][factor] this is `"NA_character_"` because `vect_to_char()`
-#'   converts factors to characters).
+#' Some values are handled by [format_to_print()] to print clearer messages.
 #'
 #' Numeric values are not rounded if `digits` is [`Inf`]. Otherwise, numeric
 #' values are rounded to **at least** `digits` [significant digits][signif()]
@@ -85,8 +73,8 @@
 #' # "a = 0.14 and b\n= 0.29 and c =\n0.43":
 #' vect_to_char(x = y, signif = 2, sep = " = ",
 #'              collapse = " and ", width = 15)
-#' # not 140: completely display integer part:
-#' vect_to_char(x = 1e3/7, signif = 2)
+#' # 143 instead of 140: completely display the integer part:
+#' vect_to_char(x = c(a = 1e3/7), signif = 2)
 #'
 #' x_char <- c(a = "abc", b = "def", c = "this is text")
 #' vect_to_char(x = x_char) # "a: abc, b: def, c: this is text"
@@ -94,15 +82,15 @@
 #'
 #' # Nicer handling of zero-length input
 #' vect_to_char(logical(0)) # "logical(0)"
-#' message(logical(0)) # <empty>
 #' message(vect_to_char(logical(0))) # logical(0)
+#' message(logical(0)) # <empty>
 #'
 #' # Handling list input
 #' list_x <- list(
 #'   p1 = c(a = -1/3, x = NA_real_),
 #'   p2 = y, p3 = unname(y))
 #' vect_to_char(x = list_x, signif = 2)
-#' # "p1 = a: -0.33, x: NA_double_; p2 = a: 0.14, b: 0.29, c: 0.43;
+#' # "p1 = a: -0.33, x: NA_real_; p2 = a: 0.14, b: 0.29, c: 0.43;
 #' # p3 = 0.14, 0.29, 0.43"
 #'
 #' # Using vect_to_char() to get a frequency table
@@ -139,6 +127,8 @@ vect_to_char <- function(
             checkinput::is_logical(ignore_newlines))
   round_type <- match.arg(round_type, several.ok = FALSE)
 
+  # To do:
+  # - Let the resulting list be handled through format_to_print()?
   if(is.list(x) && !is.data.frame(x)) {
     # Using 'width = Inf': wrapping is done below using 'wrap_text()'
     out_list <- lapply(x, vect_to_char, signif = signif, width = Inf, sep = sep,
@@ -152,8 +142,6 @@ vect_to_char <- function(
     return(wrap_text(x = out, width = width, ignore_newlines = ignore_newlines))
   }
 
-  stopifnot(is.vector(x) || is.factor(x) || is.null(x))
-
   if(is.double(x)) {
     if(round_type == "strict") {
       x <- signif(x = x, digits = signif)
@@ -162,29 +150,7 @@ vect_to_char <- function(
     }
   }
 
-  if(is.factor(x)) {
-    x <- as.character(x)
-  }
-
-  if(checkinput::is_zerolength(x)) {
-    if(is.null(x)) {
-      x <- "NULL"
-    } else {
-      x <- paste0(typeof(x), "(0)")
-    }
-  }
-
-  if(!is.logical(x)) {
-    bool_NA <- is.na(x) & !is.nan(x)
-    if(any(bool_NA)) {
-      x[bool_NA] <- paste0("NA_", typeof(x), "_")
-    }
-  }
-
-  bool_zchar <- !nzchar(x)
-  if(any(bool_zchar)) {
-    x[bool_zchar] <- "\"\""
-  }
+  x <- format_to_print(x, sep = sep)
 
   if(!is.null(names(x))) {
     x <- paste(names(x), x, sep = sep, collapse = collapse)

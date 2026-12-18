@@ -26,7 +26,7 @@ number of \link[=signif]{significant digits} to round numeric \code{x} to (see
 number of characters at a line after wrapping. Can be \code{Inf} to not wrap text.}
 
 \item{sep}{\link[checkinput:is_character]{character string} used to separate
-the \link{names} and the values. Ignored if \code{x} does not have names.}
+the \link{names} and the values if \code{x} has names.}
 
 \item{collapse}{\link[checkinput:is_character]{character string} to collapse
 values into a single character string, or \code{NULL} to return each value as an
@@ -56,20 +56,7 @@ Convert a vector to a \link[checkinput:is_character]{character string} while
 preserving names and rounding numeric values.
 }
 \details{
-Some values are handled specially to better distinguish different values than
-\code{\link[=message]{message()}} etc. that use \code{\link[=paste0]{paste0()}}:
-\itemize{
-\item \code{NULL} is returned as \code{"NULL"}
-\item non-\code{NULL} \link[checkinput:is_zerolength]{zero-length objects} are returned
-as \code{"<type>(0)"} (e.g., \code{"logical(0)"}; for \code{numeric(0)} this is
-\code{"double(0)"})
-\item \code{""} is returned as \code{""}
-\item logical \code{NA} is returned as \code{"NA"}
-\item non-logical \code{NA} is returned as \code{"NA_<type>_"} (e.g., \code{"NA_character_"};
-for \code{NA_real_} this is \code{"NA_double_"};
-for \link[=factor]{factors} this is \code{"NA_character_"} because \code{vect_to_char()}
-converts factors to characters).
-}
+Some values are handled by \code{\link[=format_to_print]{format_to_print()}} to print clearer messages.
 
 Numeric values are not rounded if \code{digits} is \code{\link{Inf}}. Otherwise, numeric
 values are rounded to \strong{at least} \code{digits} \link[=signif]{significant digits}
@@ -100,8 +87,8 @@ vect_to_char(x = y, signif = 7)
 # "a = 0.14 and b\n= 0.29 and c =\n0.43":
 vect_to_char(x = y, signif = 2, sep = " = ",
              collapse = " and ", width = 15)
-# not 140: completely display integer part:
-vect_to_char(x = 1e3/7, signif = 2)
+# 143 instead of 140: completely display the integer part:
+vect_to_char(x = c(a = 1e3/7), signif = 2)
 
 x_char <- c(a = "abc", b = "def", c = "this is text")
 vect_to_char(x = x_char) # "a: abc, b: def, c: this is text"
@@ -109,15 +96,15 @@ vect_to_char(x = unname(x_char)) # "abc, def, this is some text"
 
 # Nicer handling of zero-length input
 vect_to_char(logical(0)) # "logical(0)"
-message(logical(0)) # <empty>
 message(vect_to_char(logical(0))) # logical(0)
+message(logical(0)) # <empty>
 
 # Handling list input
 list_x <- list(
   p1 = c(a = -1/3, x = NA_real_),
   p2 = y, p3 = unname(y))
 vect_to_char(x = list_x, signif = 2)
-# "p1 = a: -0.33, x: NA_double_; p2 = a: 0.14, b: 0.29, c: 0.43;
+# "p1 = a: -0.33, x: NA_real_; p2 = a: 0.14, b: 0.29, c: 0.43;
 # p3 = 0.14, 0.29, 0.43"
 
 # Using vect_to_char() to get a frequency table
@@ -145,12 +132,10 @@ objects into a vector.
 
 Other functions to convert types:
 \code{\link[=as.numeric_safe]{as.numeric_safe()}},
-\code{\link{reexports}},
 \code{\link[=reorder_levels]{reorder_levels()}}
 
 Other functions to modify character vectors:
 \code{\link[=as.numeric_safe]{as.numeric_safe()}},
-\code{\link{reexports}},
 \code{\link[=replace_nonalnum]{replace_nonalnum()}},
 \code{\link[=replace_vals]{replace_vals()}},
 \code{\link[=signal_text]{signal_text()}},
@@ -159,7 +144,6 @@ Other functions to modify character vectors:
 
 Other functions to modify factors:
 \code{\link[=as.numeric_safe]{as.numeric_safe()}},
-\code{\link{reexports}},
 \code{\link[=reorder_levels]{reorder_levels()}},
 \code{\link[=replace_vals]{replace_vals()}}
 }
